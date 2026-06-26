@@ -1,0 +1,30 @@
+.search-section {
+  margin-top: 30px;
+  display: flex;
+  gap: 15px;
+}
+
+.search-section input {
+  width: 300px;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.search-section button {
+  padding: 12px 20px;
+  background-color: #d40511;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+header {
+  background-color: #d40511;
+  color: white;
+  padding: 25px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+}

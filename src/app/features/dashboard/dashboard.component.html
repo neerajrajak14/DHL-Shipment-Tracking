@@ -1,0 +1,72 @@
+<h2>Dashboard</h2>
+
+<div class="kpi-container">
+  <app-kpi-card
+    *ngFor="let card of kpiCards"
+    [title]="card"
+    (cardClicked)="onCardClicked($event)">
+  </app-kpi-card>
+</div>
+
+<form [formGroup]="trackingForm" class="search-section" (ngSubmit)="onSearch()">
+  <input 
+    type="text"
+    formControlName="trackingNumber"
+    placeholder="Enter Tracking Number"
+  >
+<div *ngIf="searchError" class="error-message">
+  {{ searchError }}
+</div>
+
+  <div *ngIf="trackingForm.get('trackingNumber')?.invalid && trackingForm.get('trackingNumber')?.touched"
+     class="error-message">
+  Tracking Number is required
+</div>
+  
+  <button type="submit">Search</button>
+</form>
+
+<div class="shipment-details">
+  <h3>Shipment Details</h3>
+
+  <p><strong>Tracking Number:</strong> {{ selectedShipment?.trackingId || 'N/A' }}</p>
+  <p><strong>Status:</strong> {{ selectedShipment?.status || 'N/A' }}</p>
+  <p><strong>Origin:</strong> {{ selectedShipment?.origin || 'N/A' }}</p>
+  <p><strong>Destination:</strong> {{ selectedShipment?.destination || 'N/A' }}</p>
+</div>
+
+<div class="timeline-section">
+  <h3>Shipment Timeline</h3>
+
+  <div class="timeline">
+    <div class="timeline-item">Created</div>
+    <div class="timeline-item">Picked Up</div>
+    <div class="timeline-item">In Transit</div>
+    <div class="timeline-item">Delivered</div>
+  </div>
+</div>
+
+<div class="table-section">
+  <h3>Recent Shipments</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Tracking ID</th>
+        <th>Status</th>
+        <th>Origin</th>
+        <th>Destination</th>
+      </tr>
+    </thead>
+
+  <tbody>
+  <tr *ngFor="let shipment of shipments">
+    <td>{{ shipment.trackingId }}</td>
+    <td>{{ shipment.status }}</td>
+    <td>{{ shipment.origin }}</td>
+    <td>{{ shipment.destination }}</td>
+  </tr>
+</tbody>
+
+  </table>
+</div>
