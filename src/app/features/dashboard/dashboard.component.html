@@ -9,20 +9,21 @@
 </div>
 
 <form [formGroup]="trackingForm" class="search-section" (ngSubmit)="onSearch()">
-  <input 
+  <input
     type="text"
     formControlName="trackingNumber"
     placeholder="Enter Tracking Number"
   >
-<div *ngIf="searchError" class="error-message">
-  {{ searchError }}
-</div>
+
+  <div *ngIf="searchError" class="error-message">
+    {{ searchError }}
+  </div>
 
   <div *ngIf="trackingForm.get('trackingNumber')?.invalid && trackingForm.get('trackingNumber')?.touched"
      class="error-message">
   Tracking Number is required
 </div>
-  
+
   <button type="submit">Search</button>
 </form>
 
